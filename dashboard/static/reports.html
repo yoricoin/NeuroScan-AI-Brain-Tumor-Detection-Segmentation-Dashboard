@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroScan AI - Patient Reports Directory</title>
+    <!-- Google Fonts: Outfit for display, Inter for body, JetBrains Mono for clinical coordinates -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome for clinical icon kits -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- ================= SIDEBAR LEFT ================= -->
+        <aside class="sidebar-left">
+            <div class="sidebar-brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-square-poll-vertical"></i>
+                </div>
+                <div class="brand-meta">
+                    <h2>NeuroScan AI</h2>
+                    <span>Brain Tumor Detection</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="section-title">Analysis</span>
+                    <a href="index.html" class="nav-item"><i class="fa-regular fa-square-plus"></i> MRI Analysis</a>
+                    <a href="reports.html" class="nav-item active"><i class="fa-regular fa-file-lines"></i> Reports</a>
+                    <a href="history.html" class="nav-item"><i class="fa-regular fa-clock"></i> History</a>
+                </div>
+
+                <div class="nav-section">
+                    <span class="section-title">Management</span>
+                    <a href="patients.html" class="nav-item"><i class="fa-regular fa-user"></i> Patients</a>
+                    <a href="statistics.html" class="nav-item"><i class="fa-solid fa-chart-line"></i> Statistics</a>
+                </div>
+
+                <div class="nav-section">
+                    <span class="section-title">System</span>
+                    <a href="settings.html" class="nav-item"><i class="fa-solid fa-gear"></i> Settings</a>
+                    <a href="documentation.html" class="nav-item"><i class="fa-regular fa-file-code"></i> Documentation</a>
+                </div>
+            </nav>
+
+            <div class="sidebar-user-footer" style="margin-top: auto;">
+                <div class="user-avatar">DR</div>
+                <div class="user-info">
+                    <span class="user-name">Dr. Rachidi</span>
+                    <span class="user-role">Radiologist</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ================= MAIN WORKSPACE ================= -->
+        <main class="workspace-main">
+            <!-- TOP HEADER -->
+            <header class="workspace-header">
+                <h2>Clinical Reports</h2>
+                <div class="header-badges">
+                    <div class="badge badge-warning"><i class="fa-solid fa-hourglass-half"></i> 3 pending scans</div>
+                    <div class="badge badge-primary"><i class="fa-solid fa-circle-nodes"></i> CNN Model v2.4</div>
+                </div>
+            </header>
+
+            <div class="workspace-content-grid">
+                <section class="workspace-card">
+                    <div class="card-header">
+                        <h3><i class="fa-regular fa-file-lines"></i> Clinical Reports Directory</h3>
+                    </div>
+                    <div class="card-body-container" style="overflow-x: auto;">
+                        <table class="clinical-table">
+                            <thead>
+                                <tr>
+                                    <th>Report ID</th>
+                                    <th>Patient Name</th>
+                                    <th>Scan Date</th>
+                                    <th>Diagnostic Status</th>
+                                    <th>Segment Model</th>
+                                    <th style="text-align:right;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="tbl-mono">REP-2026-084</td>
+                                    <td class="tbl-bold">Amine B.</td>
+                                    <td>14/01/2026</td>
+                                    <td><span class="badge text-negative" style="background:#fff5f5; border:1px solid #fee2e2; color:#dc2626;">Tumor Detected</span></td>
+                                    <td class="tbl-mono">UNet++ Cross-Val</td>
+                                    <td style="text-align:right;">
+                                        <button class="tbl-btn" title="View Report"><i class="fa-regular fa-eye"></i></button>
+                                        <button class="tbl-btn text-blue" title="Download TXT"><i class="fa-solid fa-file-arrow-down"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="tbl-mono">REP-2026-083</td>
+                                    <td class="tbl-bold">Sofia K.</td>
+                                    <td>13/01/2026</td>
+                                    <td><span class="badge text-green" style="background:#f0fdf4; border:1px solid #dcfce7; color:#10b981;">Normal Brain</span></td>
+                                    <td class="tbl-mono">Standard U-Net</td>
+                                    <td style="text-align:right;">
+                                        <button class="tbl-btn" title="View Report"><i class="fa-regular fa-eye"></i></button>
+                                        <button class="tbl-btn text-blue" title="Download TXT"><i class="fa-solid fa-file-arrow-down"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="tbl-mono">REP-2026-082</td>
+                                    <td class="tbl-bold">Jean D.</td>
+                                    <td>11/01/2026</td>
+                                    <td><span class="badge text-negative" style="background:#fff5f5; border:1px solid #fee2e2; color:#dc2626;">Tumor Detected</span></td>
+                                    <td class="tbl-mono">Standard U-Net</td>
+                                    <td style="text-align:right;">
+                                        <button class="tbl-btn" title="View Report"><i class="fa-regular fa-eye"></i></button>
+                                        <button class="tbl-btn text-blue" title="Download TXT"><i class="fa-solid fa-file-arrow-down"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# Virtual environment
+.venv/
+venv/
+ENV/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Datasets (usually too large for GitHub)
+brain tumor.v1i.coco (3)/
+*.coco.json
+
+# Large model weights (>100MB limit on GitHub)
+model_unet_plus.h5
+
+# Local development files & reports
+Rapport_Word_NeuroScanPro.md
+*.txt

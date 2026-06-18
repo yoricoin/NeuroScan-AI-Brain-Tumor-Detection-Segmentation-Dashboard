@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroScan AI - System Settings</title>
+    <!-- Google Fonts: Outfit for display, Inter for body, JetBrains Mono for clinical coordinates -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome for clinical icon kits -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- ================= SIDEBAR LEFT ================= -->
+        <aside class="sidebar-left">
+            <div class="sidebar-brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-square-poll-vertical"></i>
+                </div>
+                <div class="brand-meta">
+                    <h2>NeuroScan AI</h2>
+                    <span>Brain Tumor Detection</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="section-title">Analysis</span>
+                    <a href="index.html" class="nav-item"><i class="fa-regular fa-square-plus"></i> MRI Analysis</a>
+                    <a href="reports.html" class="nav-item"><i class="fa-regular fa-file-lines"></i> Reports</a>
+                    <a href="history.html" class="nav-item"><i class="fa-regular fa-clock"></i> History</a>
+                </div>
+
+                <div class="nav-section">
+                    <span class="section-title">Management</span>
+                    <a href="patients.html" class="nav-item"><i class="fa-regular fa-user"></i> Patients</a>
+                    <a href="statistics.html" class="nav-item"><i class="fa-solid fa-chart-line"></i> Statistics</a>
+                </div>
+
+                <div class="nav-section">
+                    <span class="section-title">System</span>
+                    <a href="settings.html" class="nav-item active"><i class="fa-solid fa-gear"></i> Settings</a>
+                    <a href="documentation.html" class="nav-item"><i class="fa-regular fa-file-code"></i> Documentation</a>
+                </div>
+            </nav>
+
+            <div class="sidebar-user-footer" style="margin-top: auto;">
+                <div class="user-avatar">DR</div>
+                <div class="user-info">
+                    <span class="user-name">Dr. Rachidi</span>
+                    <span class="user-role">Radiologist</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ================= MAIN WORKSPACE ================= -->
+        <main class="workspace-main">
+            <!-- TOP HEADER -->
+            <header class="workspace-header">
+                <h2>System Settings</h2>
+                <div class="header-badges">
+                    <div class="badge badge-warning"><i class="fa-solid fa-hourglass-half"></i> 3 pending scans</div>
+                    <div class="badge badge-primary"><i class="fa-solid fa-circle-nodes"></i> CNN Model v2.4</div>
+                </div>
+            </header>
+
+            <div class="workspace-content-grid">
+                <section class="workspace-card">
+                    <div class="card-header">
+                        <h3><i class="fa-solid fa-gear"></i> PACS Server & Model settings</h3>
+                    </div>
+                    <div class="card-body-container">
+                        <form class="settings-form" onsubmit="event.preventDefault(); alert('Settings saved successfully!');">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>PACS Broker IP Host</label>
+                                    <input type="text" value="10.0.1.45" class="form-input">
+                                </div>
+                                <div class="form-group">
+                                    <label>DICOM Listener Port</label>
+                                    <input type="text" value="104" class="form-input">
+                                </div>
+                                <div class="form-group">
+                                    <label>AE Title (Application Entity)</label>
+                                    <input type="text" value="NEUROSCAN_PACS" class="form-input">
+                                </div>
+                                <div class="form-group">
+                                    <label>Active Acceleration Device</label>
+                                    <select class="form-input">
+                                        <option>NVIDIA GeForce RTX 4060 Laptop (CUDA)</option>
+                                        <option>CPU (Reference Execution)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Default Segmentation Threshold</label>
+                                    <input type="number" step="0.05" value="0.50" class="form-input">
+                                </div>
+                                <div class="form-group">
+                                    <label>Automatic Report Exporting</label>
+                                    <select class="form-input">
+                                        <option>Enabled (DICOM Structured Report)</option>
+                                        <option>Disabled</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div style="margin-top:20px; text-align:right;">
+                                <button type="submit" class="btn-primary-action"><i class="fa-solid fa-check"></i> Save Settings</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroScan AI - System History Logs</title>
+    <!-- Google Fonts: Outfit for display, Inter for body, JetBrains Mono for clinical coordinates -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome for clinical icon kits -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- ================= SIDEBAR LEFT ================= -->
+        <aside class="sidebar-left">
+            <div class="sidebar-brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-square-poll-vertical"></i>
+                </div>
+                <div class="brand-meta">
+                    <h2>NeuroScan AI</h2>
+                    <span>Brain Tumor Detection</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="section-title">Analysis</span>
+                    <a href="index.html" class="nav-item"><i class="fa-regular fa-square-plus"></i> MRI Analysis</a>
+                    <a href="reports.html" class="nav-item"><i class="fa-regular fa-file-lines"></i> Reports</a>
+                    <a href="history.html" class="nav-item active"><i class="fa-regular fa-clock"></i> History</a>
+                </div>
+
+                <div class="nav-section">
+                    <span class="section-title">Management</span>
+                    <a href="patients.html" class="nav-item"><i class="fa-regular fa-user"></i> Patients</a>
+                    <a href="statistics.html" class="nav-item"><i class="fa-solid fa-chart-line"></i> Statistics</a>
+                </div>
+
+                <div class="nav-section">
+                    <span class="section-title">System</span>
+                    <a href="settings.html" class="nav-item"><i class="fa-solid fa-gear"></i> Settings</a>
+                    <a href="documentation.html" class="nav-item"><i class="fa-regular fa-file-code"></i> Documentation</a>
+                </div>
+            </nav>
+
+            <div class="sidebar-user-footer" style="margin-top: auto;">
+                <div class="user-avatar">DR</div>
+                <div class="user-info">
+                    <span class="user-name">Dr. Rachidi</span>
+                    <span class="user-role">Radiologist</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ================= MAIN WORKSPACE ================= -->
+        <main class="workspace-main">
+            <!-- TOP HEADER -->
+            <header class="workspace-header">
+                <h2>Analysis History</h2>
+                <div class="header-badges">
+                    <div class="badge badge-warning"><i class="fa-solid fa-hourglass-half"></i> 3 pending scans</div>
+                    <div class="badge badge-primary"><i class="fa-solid fa-circle-nodes"></i> CNN Model v2.4</div>
+                </div>
+            </header>
+
+            <div class="workspace-content-grid">
+                <section class="workspace-card">
+                    <div class="card-header">
+                        <h3><i class="fa-regular fa-clock"></i> Clinical Event History Logs</h3>
+                    </div>
+                    <div class="card-body-container">
+                        <div class="history-timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-badge" style="background:#fee2e2; color:#dc2626; box-shadow:0 0 0 2px #dc2626;"><i class="fa-solid fa-bolt"></i></div>
+                                <div class="timeline-content">
+                                    <span class="time-stamp">Today, 18:25</span>
+                                    <h4>Segmentation Process Complete</h4>
+                                    <p>MRI axial slice analyzed for <strong>Amine B.</strong> using <strong>UNet++ (Nested)</strong>. Tumor localized at centroid [232, 226]. Average confidence: 53.6%.</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-badge" style="background:#dcfce7; color:#10b981; box-shadow:0 0 0 2px #10b981;"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                                <div class="timeline-content">
+                                    <span class="time-stamp">Today, 18:24</span>
+                                    <h4>MRI Scan Uploaded</h4>
+                                    <p>Patient DICOM image <code>y10_jpg</code> fetched successfully from PACS broker node and stored in local queue.</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-badge" style="background:#eff6ff; color:#3b82f6; box-shadow:0 0 0 2px #3b82f6;"><i class="fa-solid fa-check"></i></div>
+                                <div class="timeline-content">
+                                    <span class="time-stamp">Yesterday, 09:15</span>
+                                    <h4>Scan Diagnostics Finalized</h4>
+                                    <p>Diagnosis report <code>REP-2026-083</code> signed-off by Dr. Rachidi for <strong>Sofia K.</strong> (Normal scan, no segmentable tumor detected).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroScan AI - Brain Tumor Detection Dashboard</title>
+    <!-- Google Fonts: Outfit for display, Inter for body, JetBrains Mono for clinical coordinates -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome for clinical icon kits -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- ================= SIDEBAR LEFT ================= -->
+        <aside class="sidebar-left">
+            <div class="sidebar-brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-square-poll-vertical"></i>
+                </div>
+                <div class="brand-meta">
+                    <h2>NeuroScan AI</h2>
+                    <span>Brain Tumor Detection</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="section-title">Analysis</span>
+                    <a href="index.html" class="nav-item active"><i class="fa-regular fa-square-plus"></i> MRI Analysis</a>
+                    <a href="reports.html" class="nav-item"><i class="fa-regular fa-file-lines"></i> Reports</a>
+                    <a href="history.html" class="nav-item"><i class="fa-regular fa-clock"></i> History</a>
+                </div>
+
+                <div class="nav-section">
+                    <span class="section-title">Management</span>
+                    <a href="patients.html" class="nav-item"><i class="fa-regular fa-user"></i> Patients</a>
+                    <a href="statistics.html" class="nav-item"><i class="fa-solid fa-chart-line"></i> Statistics</a>
+                </div>
+
+                <div class="nav-section">
+                    <span class="section-title">System</span>
+                    <a href="settings.html" class="nav-item"><i class="fa-solid fa-gear"></i> Settings</a>
+                    <a href="documentation.html" class="nav-item"><i class="fa-regular fa-file-code"></i> Documentation</a>
+                </div>
+            </nav>
+
+            <!-- Interactive Parameters Overlay toggler -->
+            <div class="parameter-quick-box">
+                <span class="param-box-title"><i class="fa-solid fa-sliders"></i> Adjust Options</span>
+                <div class="param-slider-item">
+                    <div class="slider-header">
+                        <span>Threshold</span>
+                        <span id="threshold-val">0.50</span>
+                    </div>
+                    <input type="range" id="threshold-slider" min="0.05" max="0.95" step="0.05" value="0.50">
+                </div>
+                <div class="param-slider-item">
+                    <div class="slider-header">
+                        <span>Opacity</span>
+                        <span id="opacity-val">60%</span>
+                    </div>
+                    <input type="range" id="opacity-slider" min="0" max="100" step="5" value="60">
+                </div>
+                <div class="param-toggle-item">
+                    <span>UNet++ Cross-Val</span>
+                    <label class="switch">
+                        <input type="checkbox" id="unet-plus-toggle">
+                        <span class="toggle-slider round"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="sidebar-user-footer">
+                <div class="user-avatar">DR</div>
+                <div class="user-info">
+                    <span class="user-name">Dr. Rachidi</span>
+                    <span class="user-role">Radiologist</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ================= MAIN WORKSPACE ================= -->
+        <main class="workspace-main">
+            <!-- TOP HEADER -->
+            <header class="workspace-header">
+                <h2>MRI Scan Analysis</h2>
+                <div class="header-badges">
+                    <div class="badge badge-warning"><i class="fa-solid fa-hourglass-half"></i> 3 pending scans</div>
+                    <div class="badge badge-primary"><i class="fa-solid fa-circle-nodes"></i> CNN Model v2.4</div>
+                </div>
+            </header>
+
+            <div class="workspace-content-grid">
+                <!-- 1. UPLOAD MRI SCAN CARD -->
+                <section class="workspace-card">
+                    <div class="card-header">
+                        <h3><i class="fa-regular fa-folder-open"></i> Upload MRI Scan</h3>
+                    </div>
+                    <div class="card-body-container">
+                        <div id="drop-zone" class="upload-drop-zone">
+                            <input type="file" id="file-input" accept="image/*" style="display: none;">
+                            <i class="fa-regular fa-image upload-icon"></i>
+                            <p class="upload-text">Drop your MRI image here or <span class="accent-link">click to upload</span></p>
+                            <span class="upload-subtext">Supports: DICOM, PNG, JPG — max 50MB</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. MRI VIEWER CARD -->
+                <section class="workspace-card">
+                    <div class="card-header-flex">
+                        <h3><i class="fa-regular fa-eye"></i> MRI Viewer</h3>
+                        <span id="patient-header-badge" class="patient-header-badge">Awaiting Scan Selection...</span>
+                    </div>
+                    <div class="viewer-body">
+                        <!-- Dual viewport rendering grid -->
+                        <div id="viewer-container" class="viewer-container empty-state-active">
+                            <!-- Empty scan display placeholder -->
+                            <div id="viewer-empty-placeholder" class="viewer-placeholder">
+                                <i class="fa-solid fa-brain placeholder-brain-icon"></i>
+                                <span>No scan active. Upload a scan above to visualize tumor contours.</span>
+                            </div>
+
+                            <div id="viewer-grid" class="viewer-grid single-layout">
+                                <!-- Main view viewport -->
+                                <div id="panel-simple" class="viewport-panel">
+                                    <span class="viewport-label label-cyan">STANDARD U-NET</span>
+                                    <div class="canvas-box">
+                                        <canvas id="canvas-simple"></canvas>
+                                    </div>
+                                    <span id="slice-label-simple" class="viewport-slice-label">AXIAL T1 | SLICE 24/48</span>
+                                </div>
+                                
+                                <!-- Comparative view viewport (UNet++) -->
+                                <div id="panel-plus" class="viewport-panel hidden">
+                                    <span class="viewport-label label-emerald">U-NET++ (CROSS-VAL)</span>
+                                    <div class="canvas-box">
+                                        <canvas id="canvas-plus"></canvas>
+                                    </div>
+                                    <span id="slice-label-plus" class="viewport-slice-label">AXIAL T1 | UNET++ PREDICTION</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Viewer tools toolbar -->
+                        <div class="viewer-toolbar">
+                            <div class="toolbar-actions">
+                                <button id="btn-zoom" class="tool-btn"><i class="fa-solid fa-magnifying-glass-plus"></i> Zoom</button>
+                                <button id="btn-contrast" class="tool-btn"><i class="fa-solid fa-circle-half-stroke"></i> Contrast</button>
+                                <button id="btn-slices" class="tool-btn"><i class="fa-solid fa-layer-group"></i> Slices</button>
+                                <button id="btn-measure" class="tool-btn"><i class="fa-solid fa-ruler-combined"></i> Measure</button>
+                                
+                                <!-- Slice navigator slider -->
+                                <div id="slice-nav-container" class="hidden" style="display:inline-flex; align-items:center; gap:8px; margin-left:8px; border-left:1px solid var(--border-color); padding-left:12px;">
+                                    <span style="font-size:11px; font-family:var(--font-mono); font-weight:600; color:var(--text-secondary); white-space:nowrap;">Slice: <span id="slice-val">24</span>/48</span>
+                                    <input type="range" id="slice-slider" min="1" max="48" value="24" style="width:100px; accent-color:var(--accent-blue);">
+                                </div>
+                            </div>
+                            <button id="btn-run-analysis" class="btn-primary-action"><i class="fa-solid fa-play"></i> Run Analysis</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. CLINICAL STATISTICS FOOTER ROW -->
+                <section class="stats-row">
+                    <div class="stats-card">
+                        <span class="stats-title">Total analyzed</span>
+                        <span class="stats-number text-blue">1,284</span>
+                    </div>
+                    <div class="stats-card">
+                        <span class="stats-title">Positive cases</span>
+                        <span class="stats-number text-amber">327</span>
+                    </div>
+                    <div class="stats-card">
+                        <span class="stats-title">Model accuracy</span>
+                        <span class="stats-number text-green">97.3%</span>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- ================= SIDEBAR RIGHT ================= -->
+        <aside id="sidebar-right" class="sidebar-right state-inactive">
+            <!-- Global state overlay while awaiting image upload -->
+            <div id="right-sidebar-placeholder" class="right-sidebar-placeholder">
+                <i class="fa-solid fa-chart-pie"></i>
+                <p>Metrics Awaiting Inference Session</p>
+            </div>
+
+            <div class="sidebar-right-scrollable">
+                <!-- 1. DETECTION RESULT CARD -->
+                <section class="right-card">
+                    <span class="right-card-title">Detection Result</span>
+                    
+                    <!-- Detection Glowing Badge -->
+                    <div id="detection-badge" class="detection-badge text-negative">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        <span>Tumor Detected</span>
+                    </div>
+
+                    <!-- Circular Progress Dial -->
+                    <div class="radial-chart-box">
+                        <div class="radial-progress-container">
+                            <svg class="radial-progress-svg" viewBox="0 0 100 100">
+                                <circle class="progress-bg" cx="50" cy="50" r="40" />
+                                <circle id="progress-bar-dial" class="progress-bar" cx="50" cy="50" r="40" stroke-dasharray="251.2" stroke-dashoffset="251.2" />
+                            </svg>
+                            <div class="radial-progress-labels">
+                                <span id="radial-percentage" class="radial-percent">80%</span>
+                                <span class="radial-subtitle">confidence</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CLASSIFICATION PROBABILITIES BAR LIST -->
+                    <div class="class-probabilities">
+                        <span class="class-list-title">Classification Probabilities</span>
+                        <div class="class-bars-container">
+                            <!-- Glioma -->
+                            <div class="class-bar-row">
+                                <div class="bar-meta">
+                                    <span class="class-name">Glioma</span>
+                                    <span id="prob-glioma" class="class-percentage">80%</span>
+                                </div>
+                                <div class="bar-track">
+                                    <div id="bar-glioma" class="bar-fill bg-negative" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                            <!-- Meningioma -->
+                            <div class="class-bar-row">
+                                <div class="bar-meta">
+                                    <span class="class-name">Meningioma</span>
+                                    <span id="prob-meningioma" class="class-percentage">12%</span>
+                                </div>
+                                <div class="bar-track">
+                                    <div id="bar-meningioma" class="bar-fill bg-warning" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                            <!-- Pituitary -->
+                            <div class="class-bar-row">
+                                <div class="bar-meta">
+                                    <span class="class-name">Pituitary</span>
+                                    <span id="prob-pituitary" class="class-percentage">5%</span>
+                                </div>
+                                <div class="bar-track">
+                                    <div id="bar-pituitary" class="bar-fill bg-primary" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                            <!-- No tumor -->
+                            <div class="class-bar-row">
+                                <div class="bar-meta">
+                                    <span class="class-name">No tumor</span>
+                                    <span id="prob-normal" class="class-percentage">3%</span>
+                                </div>
+                                <div class="bar-track">
+                                    <div id="bar-normal" class="bar-fill bg-positive" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. GRAD-CAM / RAW HEATMAP CARD -->
+                <section class="right-card">
+                    <span class="right-card-title">Grad-CAM Heatmap</span>
+                    
+                    <div class="heatmap-container">
+                        <canvas id="canvas-heatmap"></canvas>
+                        <!-- Heatmap Scale Indicator -->
+                        <div class="heatmap-scale-bar">
+                            <span class="scale-label">Low</span>
+                            <div class="scale-gradient"></div>
+                            <span class="scale-label">High</span>
+                        </div>
+                    </div>
+
+                    <p class="heatmap-caption">Highlighted region indicates suspected tumor zone</p>
+                </section>
+
+                <!-- 3. PATIENT INFO CARD -->
+                <section class="right-card">
+                    <span class="right-card-title">Patient info</span>
+                    <table class="patient-info-table">
+                        <tr>
+                            <td class="info-label">Name</td>
+                            <td id="patient-name" class="info-value">Amine B.</td>
+                        </tr>
+                        <tr>
+                            <td class="info-label">Age</td>
+                            <td id="patient-age" class="info-value">42 years</td>
+                        </tr>
+                        <tr>
+                            <td class="info-label">Inference Latency</td>
+                            <td id="patient-latency" class="info-value">-- ms</td>
+                        </tr>
+                    </table>
+                    
+                    <div class="sidebar-report-exports">
+                        <button id="btn-export-report" class="btn-export"><i class="fa-solid fa-file-arrow-down"></i> Export Clinical Report</button>
+                    </div>
+                </section>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Core App Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
