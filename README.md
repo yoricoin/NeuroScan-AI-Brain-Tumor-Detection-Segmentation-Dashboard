@@ -30,9 +30,21 @@ The dashboard bridges the gap between raw neural network outputs and clinical ut
 
 ---
 
-## Academic Context
+## Getting Started
 
-This project was developed as a PFA (Projet de Fin d'Année) academic thesis:
-- **Authors:** Akajjaj & Souleimani
-- **Supervised Clinical Advisor:** Dr. Rachidi (Radiologist)
-- **Scientific Goal:** Benchmarking convolutional encoder-decoder structures against nested sub-networks for clinical brain tumor diagnostic workflows.
+### 1. Installation
+Ensure you have Python 3.8+ installed. Clone the repository and install the dependencies:
+```bash
+pip install -r requirements.txt
+```
+
+### 2. Run the Dashboard Backend & Frontend
+Launch the FastAPI development server:
+```bash
+python dashboard/app.py
+```
+Or run directly using Uvicorn:
+```bash
+uvicorn dashboard.app:app --reload --port 8000
+```
+Open your browser and navigate to `http://127.0.0.1:8000` to interact with the PACS dashboard interface.

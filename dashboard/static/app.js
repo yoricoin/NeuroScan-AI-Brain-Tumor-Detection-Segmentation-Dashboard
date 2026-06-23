@@ -115,6 +115,8 @@ btnMeasure.addEventListener('click', () => {
         canvasPlus.style.cursor = 'default';
         state.rulerStart = null;
         state.rulerEnd = null;
+        const mResult = document.getElementById('measure-result');
+        if(mResult) { mResult.style.display = 'none'; mResult.textContent = ''; }
         requestRender();
     }
 });
@@ -275,7 +277,7 @@ UNET++ VERIFICATION MATRIX:
 ` : ''}
 -------------------------------------------------------
 Inference execution was processed on client GPU RTX 4060.
-Authorized Sign-off: Dr. Rachidi, Radiologist
+Authorized Sign-off: Dr. Carter, Radiologist
 =======================================================`;
     
     const blob = new Blob([reportText], { type: 'text/plain' });
@@ -359,6 +361,8 @@ sliceSlider.addEventListener('input', (e) => {
     // Clear clinical ruler measurements on slice transition to prevent anatomical misplacement
     state.rulerStart = null;
     state.rulerEnd = null;
+    const mResult = document.getElementById('measure-result');
+    if(mResult) mResult.textContent = '';
     
     // Update viewport indicators
     const labelSimple = document.getElementById('slice-label-simple');
@@ -741,6 +745,12 @@ function renderViewport(canvas, origImg, maskImg) {
         const dy = y2 - y1;
         const lengthPx = Math.sqrt(dx * dx + dy * dy);
         const lengthMm = lengthPx * 0.45; // Clinical pixel-to-mm ratio spacing
+        
+        const mResult = document.getElementById('measure-result');
+        if (mResult) {
+            mResult.style.display = 'inline-block';
+            mResult.textContent = lengthPx > 2 ? `${lengthMm.toFixed(1)} mm` : '';
+        }
         
         if (lengthPx > 2) {
             // Line
